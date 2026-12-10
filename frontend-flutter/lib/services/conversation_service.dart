@@ -14,22 +14,37 @@ class ConversationService implements ConversationRepository {
   final ApiClient _apiClient;
 
   @override
-  Future<(List<Conversation>, Pagination)> list({int page = 1, int limit = 20}) async {
-    final response = await _apiClient.get('/conversations', query: {'page': page, 'limit': limit});
+  Future<(List<Conversation>, Pagination)> list(
+      {int page = 1, int limit = 20}) async {
+    final response = await _apiClient
+        .get('/conversations', query: {'page': page, 'limit': limit});
     final rawConversations = response?['conversations'];
     final rawPagination = response?['pagination'];
     if (rawConversations is List && rawPagination is Map) {
-      return (rawConversations.whereType<Map>().map(Conversation.fromJson).toList(growable: false), Pagination.fromJson(rawPagination));
+      return (
+        rawConversations
+            .whereType<Map>()
+            .map(Conversation.fromJson)
+            .toList(growable: false),
+        Pagination.fromJson(rawPagination)
+      );
     }
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 
   @override
   Future<Conversation> create(String participantId) async {
-    final response = await _apiClient.post('/conversations', data: {'participantId': participantId});
+    final response = await _apiClient
+        .post('/conversations', data: {'participantId': participantId});
     final conversation = response?['conversation'];
     if (conversation is Map) return Conversation.fromJson(conversation);
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 
   @override

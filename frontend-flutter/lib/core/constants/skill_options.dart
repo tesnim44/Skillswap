@@ -18,27 +18,74 @@ class SkillCategoryOption {
 
 abstract final class SkillOptions {
   static const exchangeStatuses = <String, String>{
-    'pending': 'En attente', 'accepted': 'Acceptée', 'rejected': 'Refusée',
-    'cancelled': 'Annulée', 'completed': 'Terminée',
+    'pending': 'En attente',
+    'accepted': 'Acceptée',
+    'rejected': 'Refusée',
+    'cancelled': 'Annulée',
+    'completed': 'Terminée',
   };
 
-  static const exchangeStatusColors = <String, ({Color background, Color? border, Color text})>{
-    'pending': (background: Color(0xFFE0F0FF), border: Color(0xFF7AB7FF), text: Color(0xFF1C1917)),
-    'accepted': (background: Color(0xFFE8F7D8), border: null, text: Color(0xFF1C1917)),
-    'rejected': (background: Color(0xFFFEF2F2), border: Color(0xFFFECACA), text: Color(0xFFB91C1C)),
-    'cancelled': (background: Color(0xFFF5F5F4), border: null, text: Color(0xFF57534E)),
-    'completed': (background: Color(0xFFF0F8E8), border: null, text: Color(0xFF1C1917)),
+  static const exchangeStatusColors =
+      <String, ({Color background, Color? border, Color text})>{
+    'pending': (
+      background: Color(0xFFE0F0FF),
+      border: Color(0xFF7AB7FF),
+      text: Color(0xFF1C1917)
+    ),
+    'accepted': (
+      background: Color(0xFFE8F7D8),
+      border: null,
+      text: Color(0xFF1C1917)
+    ),
+    'rejected': (
+      background: Color(0xFFFEF2F2),
+      border: Color(0xFFFECACA),
+      text: Color(0xFFB91C1C)
+    ),
+    'cancelled': (
+      background: Color(0xFFF5F5F4),
+      border: null,
+      text: Color(0xFF57534E)
+    ),
+    'completed': (
+      background: Color(0xFFF0F8E8),
+      border: null,
+      text: Color(0xFF1C1917)
+    ),
   };
   static const types = <String, String>{
     'offered': 'Je propose',
     'wanted': 'Je cherche',
   };
-  static const reportReasons = <String, String>{'spam': 'Spam', 'harassment': 'Harcèlement', 'inappropriate_content': 'Contenu inapproprié', 'fake_profile': 'Faux profil', 'other': 'Autre'};
-  static const reportStatusLabels = <String, String>{'open': 'Ouvert', 'resolved': 'Résolu', 'dismissed': 'Rejeté'};
-  static const reportStatusColors = <String, ({Color background, Color? border, Color text})>{
-    'open': (background: Color(0xFFE0F0FF), border: Color(0xFF7AB7FF), text: Color(0xFF1C1917)),
-    'resolved': (background: Color(0xFFE8F7D8), border: null, text: Color(0xFF1C1917)),
-    'dismissed': (background: Color(0xFFF5F5F4), border: null, text: Color(0xFF57534E)),
+  static const reportReasons = <String, String>{
+    'spam': 'Spam',
+    'harassment': 'Harcèlement',
+    'inappropriate_content': 'Contenu inapproprié',
+    'fake_profile': 'Faux profil',
+    'other': 'Autre'
+  };
+  static const reportStatusLabels = <String, String>{
+    'open': 'Ouvert',
+    'resolved': 'Résolu',
+    'dismissed': 'Rejeté'
+  };
+  static const reportStatusColors =
+      <String, ({Color background, Color? border, Color text})>{
+    'open': (
+      background: Color(0xFFE0F0FF),
+      border: Color(0xFF7AB7FF),
+      text: Color(0xFF1C1917)
+    ),
+    'resolved': (
+      background: Color(0xFFE8F7D8),
+      border: null,
+      text: Color(0xFF1C1917)
+    ),
+    'dismissed': (
+      background: Color(0xFFF5F5F4),
+      border: null,
+      text: Color(0xFF57534E)
+    ),
   };
 
   static const levels = <String, String>{

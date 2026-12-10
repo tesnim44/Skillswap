@@ -55,7 +55,8 @@ class _MySkillsScreenState extends State<MySkillsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes annonces'), actions: const [MessagesAction()]),
+      appBar: AppBar(
+          title: const Text('Mes annonces'), actions: const [MessagesAction()]),
       floatingActionButton: FloatingActionButton.extended(
         tooltip: 'Publier une annonce',
         onPressed: () => context.push('/app/skills/new'),

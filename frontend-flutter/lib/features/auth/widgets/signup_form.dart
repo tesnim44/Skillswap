@@ -107,7 +107,8 @@ class _SignupFormState extends State<SignupForm> {
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'Prénom'),
               validator: (value) =>
-                  widget.fieldErrors['firstName'] ?? validateRequiredName(value),
+                  widget.fieldErrors['firstName'] ??
+                  validateRequiredName(value),
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -159,7 +160,8 @@ class _SignupFormState extends State<SignupForm> {
               enabled: !widget.submitting,
               autofillHints: const [AutofillHints.organizationName],
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Université (facultatif)'),
+              decoration:
+                  const InputDecoration(labelText: 'Université (facultatif)'),
               validator: validateUniversity,
             ),
             const SizedBox(height: 16),
@@ -168,7 +170,8 @@ class _SignupFormState extends State<SignupForm> {
               enabled: !widget.submitting,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _submit(),
-              decoration: const InputDecoration(labelText: 'Ville (facultatif)'),
+              decoration:
+                  const InputDecoration(labelText: 'Ville (facultatif)'),
               validator: validateCity,
             ),
             const SizedBox(height: 8),

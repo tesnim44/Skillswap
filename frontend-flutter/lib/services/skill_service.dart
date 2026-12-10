@@ -35,10 +35,7 @@ class SkillService {
     final rawPagination = response?['pagination'];
     if (rawSkills is List && rawPagination is Map) {
       return (
-        rawSkills
-            .whereType<Map>()
-            .map(Skill.fromJson)
-            .toList(growable: false),
+        rawSkills.whereType<Map>().map(Skill.fromJson).toList(growable: false),
         Pagination.fromJson(rawPagination),
       );
     }
@@ -49,7 +46,8 @@ class SkillService {
     );
   }
 
-  Future<Skill> get(String id) async => _skill(await _apiClient.get('/skills/$id'));
+  Future<Skill> get(String id) async =>
+      _skill(await _apiClient.get('/skills/$id'));
 
   Future<Skill> create(Map<String, dynamic> payload) async =>
       _skill(await _apiClient.post('/skills', data: payload));

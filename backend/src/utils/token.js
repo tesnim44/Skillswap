@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-export const COOKIE_NAME = "skillswap_token";
+export const COOKIE_NAME = "LinkUp_token";
 
 function getCookieOptions(token) {
   const sameSite = (process.env.COOKIE_SAMESITE || "lax").toLowerCase();
@@ -64,3 +64,4 @@ export function clearAuthCookie(res) {
     path: "/"
   });
 }
+// necessary for managing authentication cookies in the application

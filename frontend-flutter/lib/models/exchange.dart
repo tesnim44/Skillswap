@@ -69,10 +69,18 @@ class Exchange {
     final target = json['targetSkill'];
     return Exchange(
       id: json['id']?.toString() ?? '',
-      requester: requester is Map ? UserSummary.fromJson(requester) : UserSummary.fromJson(const {}),
-      receiver: receiver is Map ? UserSummary.fromJson(receiver) : UserSummary.fromJson(const {}),
-      offeredSkill: offered is Map ? ExchangeSkill.fromJson(offered) : ExchangeSkill.fromJson(const {}),
-      targetSkill: target is Map ? ExchangeSkill.fromJson(target) : ExchangeSkill.fromJson(const {}),
+      requester: requester is Map
+          ? UserSummary.fromJson(requester)
+          : UserSummary.fromJson(const {}),
+      receiver: receiver is Map
+          ? UserSummary.fromJson(receiver)
+          : UserSummary.fromJson(const {}),
+      offeredSkill: offered is Map
+          ? ExchangeSkill.fromJson(offered)
+          : ExchangeSkill.fromJson(const {}),
+      targetSkill: target is Map
+          ? ExchangeSkill.fromJson(target)
+          : ExchangeSkill.fromJson(const {}),
       message: json['message']?.toString() ?? '',
       status: json['status']?.toString() ?? 'pending',
       myRole: json['myRole']?.toString() ?? 'requester',
@@ -84,5 +92,6 @@ class Exchange {
     );
   }
 
-  static DateTime? _date(dynamic value) => value is String ? DateTime.tryParse(value) : null;
+  static DateTime? _date(dynamic value) =>
+      value is String ? DateTime.tryParse(value) : null;
 }

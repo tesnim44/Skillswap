@@ -46,7 +46,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Annonces'), actions: const [MessagesAction()]),
+      appBar: AppBar(
+          title: const Text('Annonces'), actions: const [MessagesAction()]),
       body: Consumer<DiscoveryProvider>(
         builder: (context, provider, child) {
           return RefreshIndicator(
@@ -88,10 +89,16 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       child: DropdownButtonFormField<String>(
                         key: ValueKey(provider.category),
                         initialValue: provider.category,
-                        decoration: const InputDecoration(labelText: 'Catégorie'),
+                        decoration:
+                            const InputDecoration(labelText: 'Catégorie'),
                         items: [
-                          const DropdownMenuItem<String>(value: null, child: Text('Toutes les catégories')),
-                          ...SkillOptions.categories.map((category) => DropdownMenuItem<String>(value: category.value, child: Text(category.label))),
+                          const DropdownMenuItem<String>(
+                              value: null,
+                              child: Text('Toutes les catégories')),
+                          ...SkillOptions.categories.map((category) =>
+                              DropdownMenuItem<String>(
+                                  value: category.value,
+                                  child: Text(category.label))),
                         ],
                         onChanged: provider.setCategory,
                       ),
@@ -103,8 +110,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         initialValue: provider.level,
                         decoration: const InputDecoration(labelText: 'Niveau'),
                         items: [
-                          const DropdownMenuItem<String>(value: null, child: Text('Tous les niveaux')),
-                          ...SkillOptions.levels.entries.map((entry) => DropdownMenuItem<String>(value: entry.key, child: Text(entry.value))),
+                          const DropdownMenuItem<String>(
+                              value: null, child: Text('Tous les niveaux')),
+                          ...SkillOptions.levels.entries.map((entry) =>
+                              DropdownMenuItem<String>(
+                                  value: entry.key, child: Text(entry.value))),
                         ],
                         onChanged: provider.setLevel,
                       ),
@@ -121,22 +131,33 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 else if (provider.skills.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 72),
-                    child: Center(child: Text('Aucune annonce ne correspond à votre recherche')),
+                    child: Center(
+                        child: Text(
+                            'Aucune annonce ne correspond à votre recherche')),
                   )
                 else ...[
                   for (final skill in provider.skills) ...[
                     SkillCard(
                       skill: skill,
-                      onOwnerTap: skill.owner == null ? null : () => showUserProfileSheet(context, skill.owner!.id),
-                      proposalDisabled: context.read<AuthProvider>().user?.isAdmin ?? false,
-                      onPropose: skill.owner == null ? null : () async {
-                        final exchange = await showProposeExchangeSheet(context,
-                          targetUserId: skill.owner!.id,
-                          targetUserName: skill.owner!.fullName,
-                          initialTargetId: skill.id,
-                        );
-                        if (exchange != null && context.mounted) showExchangeSentSnackBar(context, skill.owner!.fullName);
-                      },
+                      onOwnerTap: skill.owner == null
+                          ? null
+                          : () =>
+                              showUserProfileSheet(context, skill.owner!.id),
+                      proposalDisabled:
+                          context.read<AuthProvider>().user?.isAdmin ?? false,
+                      onPropose: skill.owner == null
+                          ? null
+                          : () async {
+                              final exchange = await showProposeExchangeSheet(
+                                context,
+                                targetUserId: skill.owner!.id,
+                                targetUserName: skill.owner!.fullName,
+                                initialTargetId: skill.id,
+                              );
+                              if (exchange != null && context.mounted)
+                                showExchangeSentSnackBar(
+                                    context, skill.owner!.fullName);
+                            },
                     ),
                     const SizedBox(height: 12),
                   ],

@@ -161,3 +161,4 @@ export function toConversation(conversation, otherUser, unreadCount) {
     updatedAt: conversation.updatedAt
   };
 }
+// necessary for the frontend to know which fields are available in the skill object

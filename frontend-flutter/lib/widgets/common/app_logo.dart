@@ -15,18 +15,26 @@ class AppLogo extends StatelessWidget {
           width: iconSize,
           height: iconSize,
           decoration: BoxDecoration(
-            color: AppColors.brand,
+            color: AppColors.brandTint,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(
-            Icons.swap_horiz_rounded,
-            color: AppColors.ink,
-            size: iconSize * .65,
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: EdgeInsets.all(iconSize * .06),
+            child: Image.asset(
+              'assets/images/linkup-exchange.png',
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => Icon(
+                Icons.swap_horiz_rounded,
+                color: AppColors.ink,
+                size: iconSize * .65,
+              ),
+            ),
           ),
         ),
         const SizedBox(width: 10),
         Text(
-          'SkillSwap',
+          'LinkUp',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
                 color: AppColors.ink,

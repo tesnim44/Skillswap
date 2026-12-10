@@ -22,11 +22,13 @@ class _MatchingScreenState extends State<MatchingScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_loadMoreWhenNeeded);
-    WidgetsBinding.instance.addPostFrameCallback((_) => context.read<MatchingProvider>().load());
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => context.read<MatchingProvider>().load());
   }
 
   void _loadMoreWhenNeeded() {
-    if (_scrollController.position.extentAfter < 300) context.read<MatchingProvider>().loadMore();
+    if (_scrollController.position.extentAfter < 300)
+      context.read<MatchingProvider>().loadMore();
   }
 
   @override
@@ -37,7 +39,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Correspondances'), actions: const [MessagesAction()]),
+        appBar: AppBar(
+            title: const Text('Correspondances'),
+            actions: const [MessagesAction()]),
         body: Consumer<MatchingProvider>(
           builder: (context, provider, _) => RefreshIndicator(
             onRefresh: provider.refresh,
@@ -46,7 +50,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(16),
               children: [
-                Text('Découvrez les étudiants avec qui échanger vos compétences.', style: Theme.of(context).textTheme.bodyLarge),
+                Text(
+                    'Découvrez les étudiants avec qui échanger vos compétences.',
+                    style: Theme.of(context).textTheme.bodyLarge),
                 const SizedBox(height: 12),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -61,27 +67,35 @@ class _MatchingScreenState extends State<MatchingScreen> {
                 if (provider.loading && provider.matches.isEmpty)
                   const SizedBox(height: 280, child: LoadingView())
                 else if (provider.matches.isEmpty)
-                  _EmptyMatches(onPublish: () => context.push('/app/skills/new'))
+                  _EmptyMatches(
+                      onPublish: () => context.push('/app/skills/new'))
                 else ...[
                   for (final match in provider.matches) ...[
                     MatchCard(
                       match: match,
-                      onViewProfile: () => showUserProfileSheet(context, match.user.id),
-                      proposalDisabled: context.read<AuthProvider>().user?.isAdmin ?? false,
+                      onViewProfile: () =>
+                          showUserProfileSheet(context, match.user.id),
+                      proposalDisabled:
+                          context.read<AuthProvider>().user?.isAdmin ?? false,
                       onPropose: () async {
-                        final exchange = await showProposeExchangeSheet(context,
+                        final exchange = await showProposeExchangeSheet(
+                          context,
                           targetUserId: match.user.id,
                           targetUserName: match.user.fullName,
                           initialTargetId: match.canTeachYou.firstOrNull?.id,
                           initialOfferedId: match.wantsFromYou.firstOrNull?.id,
                         );
-                        if (exchange != null && context.mounted) showExchangeSentSnackBar(context, match.user.fullName);
+                        if (exchange != null && context.mounted)
+                          showExchangeSentSnackBar(
+                              context, match.user.fullName);
                       },
                     ),
                     const SizedBox(height: 12),
                   ],
                   if (provider.loadingMore)
-                    const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),
+                    const Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Center(child: CircularProgressIndicator())),
                 ],
               ],
             ),
@@ -90,7 +104,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
       );
 }
 
-extension _FirstOrNull<T> on List<T> { T? get firstOrNull => isEmpty ? null : first; }
+extension _FirstOrNull<T> on List<T> {
+  T? get firstOrNull => isEmpty ? null : first;
+}
 
 class _EmptyMatches extends StatelessWidget {
   const _EmptyMatches({required this.onPublish});
@@ -100,11 +116,15 @@ class _EmptyMatches extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 72),
         child: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Aucune correspondance pour le moment', textAlign: TextAlign.center),
+            const Text('Aucune correspondance pour le moment',
+                textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            const Text('Publiez ce que vous proposez et ce que vous cherchez pour trouver des correspondances.', textAlign: TextAlign.center),
+            const Text(
+                'Publiez ce que vous proposez et ce que vous cherchez pour trouver des correspondances.',
+                textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            FilledButton(onPressed: onPublish, child: const Text('Publier une annonce')),
+            FilledButton(
+                onPressed: onPublish, child: const Text('Publier une annonce')),
           ]),
         ),
       );

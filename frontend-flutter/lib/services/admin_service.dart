@@ -22,7 +22,8 @@ abstract interface class AdminUsersRepository {
 }
 
 abstract interface class AdminReportsRepository {
-  Future<(List<AdminReport> reports, Pagination pagination)> reports({required String status, int page, int limit});
+  Future<(List<AdminReport> reports, Pagination pagination)> reports(
+      {required String status, int page, int limit});
   Future<AdminReport> updateReport(String id, String status, {String? note});
 }
 
@@ -90,29 +91,68 @@ class AdminService implements AdminUsersRepository, AdminReportsRepository {
     final response = await _apiClient.get('/admin/dashboard');
     final stats = response?['stats'];
     if (stats is Map) return AdminStats.fromJson(stats);
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 
   @override
-  Future<(List<AdminReport> reports, Pagination pagination)> reports({required String status, int page = 1, int limit = 20}) async {
-    final response = await _apiClient.get('/admin/reports', query: {'status': status, 'page': page, 'limit': limit.clamp(1, 50)});
-    final reports = response?['reports']; final pagination = response?['pagination'];
-    if (reports is List && pagination is Map) return (reports.whereType<Map>().map(AdminReport.fromJson).toList(growable: false), Pagination.fromJson(pagination));
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+  Future<(List<AdminReport> reports, Pagination pagination)> reports(
+      {required String status, int page = 1, int limit = 20}) async {
+    final response = await _apiClient.get('/admin/reports',
+        query: {'status': status, 'page': page, 'limit': limit.clamp(1, 50)});
+    final reports = response?['reports'];
+    final pagination = response?['pagination'];
+    if (reports is List && pagination is Map)
+      return (
+        reports
+            .whereType<Map>()
+            .map(AdminReport.fromJson)
+            .toList(growable: false),
+        Pagination.fromJson(pagination)
+      );
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 
   @override
-  Future<AdminReport> updateReport(String id, String status, {String? note}) async {
-    final response = await _apiClient.put('/admin/reports/$id', data: {'status': status, if (note != null && note.trim().isNotEmpty) 'resolutionNote': note.trim()});
+  Future<AdminReport> updateReport(String id, String status,
+      {String? note}) async {
+    final response = await _apiClient.put('/admin/reports/$id', data: {
+      'status': status,
+      if (note != null && note.trim().isNotEmpty) 'resolutionNote': note.trim()
+    });
     final report = response?['report'];
     if (report is Map) return AdminReport.fromJson(report);
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 
-  Future<(List<Exchange> exchanges, Pagination pagination)> exchanges({String? status, int page = 1, int limit = 20}) async {
-    final response = await _apiClient.get('/admin/exchanges', query: {if (status != null && status.isNotEmpty) 'status': status, 'page': page, 'limit': limit.clamp(1, 50)});
-    final exchanges = response?['exchanges']; final pagination = response?['pagination'];
-    if (exchanges is List && pagination is Map) return (exchanges.whereType<Map>().map(Exchange.fromJson).toList(growable: false), Pagination.fromJson(pagination));
-    throw const ApiException(status: 0, code: 'INVALID_RESPONSE', message: 'Réponse du serveur invalide.');
+  Future<(List<Exchange> exchanges, Pagination pagination)> exchanges(
+      {String? status, int page = 1, int limit = 20}) async {
+    final response = await _apiClient.get('/admin/exchanges', query: {
+      if (status != null && status.isNotEmpty) 'status': status,
+      'page': page,
+      'limit': limit.clamp(1, 50)
+    });
+    final exchanges = response?['exchanges'];
+    final pagination = response?['pagination'];
+    if (exchanges is List && pagination is Map)
+      return (
+        exchanges
+            .whereType<Map>()
+            .map(Exchange.fromJson)
+            .toList(growable: false),
+        Pagination.fromJson(pagination)
+      );
+    throw const ApiException(
+        status: 0,
+        code: 'INVALID_RESPONSE',
+        message: 'Réponse du serveur invalide.');
   }
 }

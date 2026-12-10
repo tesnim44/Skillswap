@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-Future<(bool confirmed, String? reason)> showSuspendDialog(BuildContext context) async {
+Future<(bool confirmed, String? reason)> showSuspendDialog(
+    BuildContext context) async {
   final controller = TextEditingController();
   final result = await showDialog<bool>(
     context: context,

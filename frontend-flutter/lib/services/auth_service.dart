@@ -22,7 +22,8 @@ class AuthService {
         'lastName': lastName,
         'email': email,
         'password': password,
-        if (university != null && university.isNotEmpty) 'university': university,
+        if (university != null && university.isNotEmpty)
+          'university': university,
         if (city != null && city.isNotEmpty) 'city': city,
       },
     );

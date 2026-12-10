@@ -40,7 +40,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _universityController = TextEditingController(text: user?.university ?? '');
     _cityController = TextEditingController(text: user?.city ?? '');
     _bioController = TextEditingController(text: user?.bio ?? '');
-    _pictureController = TextEditingController(text: user?.profilePicture ?? '');
+    _pictureController =
+        TextEditingController(text: user?.profilePicture ?? '');
   }
 
   Future<void> _save() async {
@@ -85,10 +86,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user;
-    final initials = '${user?.firstName.isNotEmpty == true ? user!.firstName[0] : ''}${user?.lastName.isNotEmpty == true ? user!.lastName[0] : ''}'.toUpperCase();
+    final initials =
+        '${user?.firstName.isNotEmpty == true ? user!.firstName[0] : ''}${user?.lastName.isNotEmpty == true ? user!.lastName[0] : ''}'
+            .toUpperCase();
     final picture = _pictureController.text.trim();
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil'), actions: const [MessagesAction()]),
+      appBar: AppBar(
+          title: const Text('Profil'), actions: const [MessagesAction()]),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -104,7 +108,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       : Image.network(
                           picture,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => _AvatarFallback(initials: initials),
+                          errorBuilder: (context, error, stackTrace) =>
+                              _AvatarFallback(initials: initials),
                         ),
                 ),
               ),
@@ -159,18 +164,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
               maxLength: 500,
               validator: validateProfilePictureUrl,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(labelText: 'URL de la photo de profil'),
+              decoration:
+                  const InputDecoration(labelText: 'URL de la photo de profil'),
             ),
             const SizedBox(height: 8),
             FilledButton(
               onPressed: _saving ? null : _save,
               child: _saving
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2))
                   : const Text('Enregistrer'),
             ),
             const SizedBox(height: 20),
             OutlinedButton.icon(
-              onPressed: _saving ? null : () => context.read<AuthProvider>().logout(),
+              onPressed:
+                  _saving ? null : () => context.read<AuthProvider>().logout(),
               icon: const Icon(Icons.logout_rounded),
               label: const Text('Déconnexion'),
             ),

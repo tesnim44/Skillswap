@@ -41,14 +41,23 @@ String? validateSkillName(String? value) => _validateRequired(value, 100);
 
 String? validateSkillTitle(String? value) => _validateRequired(value, 120);
 
-String? validateSkillDescription(String? value) => _validateOptional(value, 1000);
+String? validateSkillDescription(String? value) =>
+    _validateOptional(value, 1000);
 
-String? validateExchangeInReturn(String? value) => _validateOptional(value, 300);
+String? validateExchangeInReturn(String? value) =>
+    _validateOptional(value, 300);
 
 String? validateSkillCategory(String? value) {
   const categories = {
-    'technology', 'music', 'languages', 'art_design', 'sports', 'cooking',
-    'sciences', 'literature', 'other',
+    'technology',
+    'music',
+    'languages',
+    'art_design',
+    'sports',
+    'cooking',
+    'sciences',
+    'literature',
+    'other',
   };
   if (!categories.contains(value)) {
     return 'Choisissez une catégorie.';

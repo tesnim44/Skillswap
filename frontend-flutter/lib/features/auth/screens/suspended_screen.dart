@@ -30,7 +30,7 @@ class SuspendedScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   const Text(
-                    'Vous ne pouvez pas accéder à SkillSwap pour le moment. Contactez le support si vous pensez qu’il s’agit d’une erreur.',
+                    'Vous ne pouvez pas accéder à LinkUp pour le moment. Contactez le support si vous pensez qu’il s’agit d’une erreur.',
                   ),
                   const SizedBox(height: 32),
                   FilledButton(

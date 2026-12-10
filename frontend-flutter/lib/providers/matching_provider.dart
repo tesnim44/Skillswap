@@ -28,7 +28,10 @@ class MatchingProvider extends ChangeNotifier {
 
   Future<void> loadMore() async {
     final current = pagination;
-    if (loading || loadingMore || current == null || current.page >= current.pages) return;
+    if (loading ||
+        loadingMore ||
+        current == null ||
+        current.page >= current.pages) return;
     await _load(page: current.page + 1, append: true);
   }
 
@@ -42,7 +45,8 @@ class MatchingProvider extends ChangeNotifier {
     }
     notifyListeners();
     try {
-      final result = await _service.list(mutualOnly: mutualOnly, page: page, limit: 20);
+      final result =
+          await _service.list(mutualOnly: mutualOnly, page: page, limit: 20);
       if (request != _requestCounter) return;
       if (append) {
         matches.addAll(result.$1);

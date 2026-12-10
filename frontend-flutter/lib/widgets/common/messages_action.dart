@@ -8,7 +8,8 @@ class MessagesAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unreadTotal = context.select<ConversationsProvider, int>((provider) => provider.unreadTotal);
+    final unreadTotal = context
+        .select<ConversationsProvider, int>((provider) => provider.unreadTotal);
     return Semantics(
       label: unreadTotal == 0 ? 'Messages' : '$unreadTotal messages non lus',
       button: true,

@@ -17,6 +17,7 @@ class AppTheme {
       outline: AppColors.line,
     ),
     scaffoldBackgroundColor: AppColors.canvas,
+    fontFamily: 'Segoe UI',
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.surface,
       foregroundColor: AppColors.ink,
@@ -29,6 +30,7 @@ class AppTheme {
         backgroundColor: AppColors.brand,
         foregroundColor: AppColors.ink,
         minimumSize: const Size.fromHeight(48),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
@@ -37,13 +39,14 @@ class AppTheme {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.ink,
         minimumSize: const Size.fromHeight(48),
-        side: const BorderSide(color: AppColors.line),
+        side: const BorderSide(color: AppColors.line, width: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: AppColors.inkSoft),
+      style: TextButton.styleFrom(foregroundColor: AppColors.ink),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -76,6 +79,14 @@ class AppTheme {
         borderRadius: BorderRadius.circular(12),
         side: const BorderSide(color: AppColors.line),
       ),
+    ),
+    navigationBarTheme: const NavigationBarThemeData(
+      backgroundColor: AppColors.surface,
+      indicatorColor: AppColors.brandSoft,
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink),
+      ),
+      iconTheme: WidgetStatePropertyAll(IconThemeData(color: AppColors.ink)),
     ),
   );
 }

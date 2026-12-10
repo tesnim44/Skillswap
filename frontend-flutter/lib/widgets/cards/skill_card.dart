@@ -34,7 +34,8 @@ class SkillCard extends StatelessWidget {
         '';
     final slot = availability?.timeSlot == null
         ? ''
-        : SkillOptions.timeSlots[availability!.timeSlot] ?? availability.timeSlot!;
+        : SkillOptions.timeSlots[availability!.timeSlot] ??
+            availability.timeSlot!;
 
     return Card(
       margin: EdgeInsets.zero,
@@ -64,7 +65,8 @@ class SkillCard extends StatelessWidget {
                       _TypeBadge(type: skill.type),
                       if (skill.level != null)
                         Chip(
-                          label: Text(SkillOptions.levels[skill.level] ?? skill.level!),
+                          label: Text(
+                              SkillOptions.levels[skill.level] ?? skill.level!),
                           visualDensity: VisualDensity.compact,
                         ),
                     ],
@@ -109,7 +111,8 @@ class SkillCard extends StatelessWidget {
             ),
             if (skill.description != null) ...[
               const SizedBox(height: 8),
-              Text(skill.description!, maxLines: 3, overflow: TextOverflow.ellipsis),
+              Text(skill.description!,
+                  maxLines: 3, overflow: TextOverflow.ellipsis),
             ],
             if (skill.exchangeInReturn != null) ...[
               const SizedBox(height: 10),
@@ -123,11 +126,15 @@ class SkillCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
-                children: [
-                  const Icon(Icons.schedule_rounded, size: 18, color: AppColors.inkMuted),
-                  const SizedBox(width: 6),
-                  Expanded(child: Text([shortDays, slot].where((item) => item.isNotEmpty).join(' · '))),
-                ],
+                    children: [
+                      const Icon(Icons.schedule_rounded,
+                          size: 18, color: AppColors.inkMuted),
+                      const SizedBox(width: 6),
+                      Expanded(
+                          child: Text([shortDays, slot]
+                              .where((item) => item.isNotEmpty)
+                              .join(' · '))),
+                    ],
                   ),
                 ),
               ),
@@ -139,7 +146,8 @@ class SkillCard extends StatelessWidget {
               ),
               Row(
                 children: [
-                  const Icon(Icons.person_outline_rounded, size: 18, color: AppColors.inkMuted),
+                  const Icon(Icons.person_outline_rounded,
+                      size: 18, color: AppColors.inkMuted),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -157,8 +165,14 @@ class SkillCard extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: proposalDisabled
-                    ? const Tooltip(message: 'Réservé aux étudiants', child: FilledButton(onPressed: null, child: Text('Proposer un échange')))
-                    : FilledButton(onPressed: onPropose, child: const Text('Proposer un échange')),
+                    ? const Tooltip(
+                        message: 'Réservé aux étudiants',
+                        child: FilledButton(
+                            onPressed: null,
+                            child: Text('Proposer un échange')))
+                    : FilledButton(
+                        onPressed: onPropose,
+                        child: const Text('Proposer un échange')),
               ),
             ],
           ],
@@ -185,7 +199,8 @@ class _TypeBadge extends StatelessWidget {
       ),
       child: Text(
         SkillOptions.types[type] ?? type,
-        style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
+        style:
+            const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
       ),
     );
   }

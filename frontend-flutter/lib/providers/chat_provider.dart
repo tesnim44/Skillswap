@@ -55,7 +55,9 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
     try {
       final result = await _service.list(conversationId, limit: 30);
       if (request != _requestCounter) return;
-      messages..clear()..addAll(_merge(const [], result.$1));
+      messages
+        ..clear()
+        ..addAll(_merge(const [], result.$1));
       hasMore = result.$2;
       await _markIncomingRead(result.$1);
     } on ApiException catch (exception) {
@@ -75,7 +77,8 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
     loadingOlder = true;
     notifyListeners();
     try {
-      final result = await _service.list(conversationId, before: before, limit: 30);
+      final result =
+          await _service.list(conversationId, before: before, limit: 30);
       if (request != _requestCounter) return;
       final merged = _merge(messages, result.$1);
       messages
@@ -122,7 +125,11 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
       final result = await _service.list(conversationId, limit: 30);
       if (request != _requestCounter) return;
       final existingIds = messages.map((message) => message.id).toSet();
-      final newIncoming = result.$1.where((message) => !existingIds.contains(message.id) && message.senderId != currentUserId).toList(growable: false);
+      final newIncoming = result.$1
+          .where((message) =>
+              !existingIds.contains(message.id) &&
+              message.senderId != currentUserId)
+          .toList(growable: false);
       _replaceMessages(result.$1);
       for (final message in newIncoming) {
         _conversationsProvider.applyIncoming(message);
@@ -141,13 +148,17 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
     final isNew = !messages.any((item) => item.id == message.id);
     _replaceMessages([message]);
     _conversationsProvider.applyIncoming(message);
-    if (isNew && message.senderId != currentUserId) unawaited(_markIncomingRead([message]));
+    if (isNew && message.senderId != currentUserId)
+      unawaited(_markIncomingRead([message]));
   }
 
   void _applyRead(ReadEvent event) {
-    if (event.conversationId != conversationId || event.readerId == currentUserId) return;
+    if (event.conversationId != conversationId ||
+        event.readerId == currentUserId) return;
     final updated = messages
-        .map((message) => message.senderId == currentUserId ? message.copyWith(readAt: event.readAt) : message)
+        .map((message) => message.senderId == currentUserId
+            ? message.copyWith(readAt: event.readAt)
+            : message)
         .toList(growable: false);
     messages
       ..clear()
@@ -167,7 +178,11 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
     try {
       await _conversationsProvider.markRead(conversationId);
       final now = DateTime.now();
-      final updated = messages.map((message) => message.senderId == currentUserId ? message : message.copyWith(readAt: message.readAt ?? now)).toList(growable: false);
+      final updated = messages
+          .map((message) => message.senderId == currentUserId
+              ? message
+              : message.copyWith(readAt: message.readAt ?? now))
+          .toList(growable: false);
       messages
         ..clear()
         ..addAll(updated);
@@ -184,18 +199,22 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   List<Message> _merge(List<Message> current, List<Message> incoming) {
-    final byId = <String, Message>{for (final message in current) message.id: message};
+    final byId = <String, Message>{
+      for (final message in current) message.id: message
+    };
     for (final message in incoming) {
       byId[message.id] = message;
     }
-    final merged = byId.values.toList()..sort((first, second) => first.createdAt.compareTo(second.createdAt));
+    final merged = byId.values.toList()
+      ..sort((first, second) => first.createdAt.compareTo(second.createdAt));
     return merged;
   }
 
   void _startPolling() {
     _timer?.cancel();
     if (!_resumed) return;
-    _timer = Timer.periodic(Duration(seconds: _connected ? 60 : 5), (_) => unawaited(pollLatest()));
+    _timer = Timer.periodic(
+        Duration(seconds: _connected ? 60 : 5), (_) => unawaited(pollLatest()));
   }
 
   @override
@@ -223,7 +242,8 @@ class ChatProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   static String _message(ApiException exception) => switch (exception.code) {
         'NOT_FOUND' => 'Conversation introuvable ou indisponible.',
-        'RATE_LIMITED' => 'Vous envoyez trop de messages. Patientez un instant.',
+        'RATE_LIMITED' =>
+          'Vous envoyez trop de messages. Patientez un instant.',
         'NETWORK_ERROR' => 'Impossible de joindre le serveur.',
         'VALIDATION_ERROR' => 'Message invalide (1 à 2000 caractères).',
         _ => 'Une erreur est survenue. Réessayez.',

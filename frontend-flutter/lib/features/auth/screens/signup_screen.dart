@@ -109,7 +109,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                   ),
                   const SizedBox(height: 8),
-                  const Text('Commencez à apprendre et partager vos compétences.'),
+                  const Text(
+                      'Commencez à apprendre et partager vos compétences.'),
                   const SizedBox(height: 32),
                   SignupForm(
                     onSubmit: _submit,
@@ -118,8 +119,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     fieldErrors: _fieldErrors,
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text('Déjà inscrit ?'),
                       TextButton(
