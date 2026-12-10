@@ -117,6 +117,25 @@ export function toExchange(exchange, viewerId) {
   };
 }
 
+export function toReport(report) {
+  return {
+    id: valueId(report),
+    reporter: toUserSummary(report.reporterId),
+    reported: {
+      ...toUserSummary(report.reportedUserId),
+      status: report.reportedUserId?.status
+    },
+    reason: report.reason,
+    description: report.description,
+    status: report.status,
+    resolutionNote: report.resolutionNote,
+    resolvedBy: report.resolvedBy ? toUserSummary(report.resolvedBy) : null,
+    resolvedAt: report.resolvedAt,
+    createdAt: report.createdAt,
+    updatedAt: report.updatedAt
+  };
+}
+
 export function toMessage(message) {
   return {
     id: valueId(message),
@@ -142,3 +161,4 @@ export function toConversation(conversation, otherUser, unreadCount) {
     updatedAt: conversation.updatedAt
   };
 }
+// necessary for the frontend to know which fields are available in the skill object

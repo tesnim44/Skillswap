@@ -20,7 +20,8 @@ class Message {
         conversationId: json['conversationId']?.toString() ?? '',
         senderId: json['senderId']?.toString() ?? '',
         content: json['content']?.toString() ?? '',
-        createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ?? DateTime.fromMillisecondsSinceEpoch(0),
+        createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
+            DateTime.fromMillisecondsSinceEpoch(0),
         readAt: DateTime.tryParse(json['readAt']?.toString() ?? ''),
       );
 

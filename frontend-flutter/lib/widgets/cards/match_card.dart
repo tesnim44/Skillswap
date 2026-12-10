@@ -5,7 +5,12 @@ import 'package:skillswap_mobile/models/match.dart';
 import 'package:skillswap_mobile/widgets/common/user_avatar.dart';
 
 class MatchCard extends StatelessWidget {
-  const MatchCard({super.key, required this.match, this.onViewProfile, this.onPropose, this.proposalDisabled = false});
+  const MatchCard(
+      {super.key,
+      required this.match,
+      this.onViewProfile,
+      this.onPropose,
+      this.proposalDisabled = false});
   final MatchResult match;
   final VoidCallback? onViewProfile;
   final VoidCallback? onPropose;
@@ -70,9 +75,16 @@ class MatchCard extends StatelessWidget {
                       onPressed: onViewProfile,
                       child: const Text('Voir le profil'))),
               const SizedBox(width: 12),
-              Expanded(child: proposalDisabled
-                  ? const Tooltip(message: 'Réservé aux étudiants', child: FilledButton(onPressed: null, child: Text('Proposer un échange')))
-                  : FilledButton(onPressed: onPropose, child: const Text('Proposer un échange'))),
+              Expanded(
+                  child: proposalDisabled
+                      ? const Tooltip(
+                          message: 'Réservé aux étudiants',
+                          child: FilledButton(
+                              onPressed: null,
+                              child: Text('Proposer un échange')))
+                      : FilledButton(
+                          onPressed: onPropose,
+                          child: const Text('Proposer un échange'))),
             ]),
           ],
         ),

@@ -17,7 +17,8 @@ abstract class RealtimeService {
 }
 
 class SocketRealtimeService implements RealtimeService {
-  SocketRealtimeService({required TokenStorage tokenStorage}) : _tokenStorage = tokenStorage;
+  SocketRealtimeService({required TokenStorage tokenStorage})
+      : _tokenStorage = tokenStorage;
 
   final TokenStorage _tokenStorage;
   final _messageNewController = StreamController<Message>.broadcast();
@@ -66,7 +67,8 @@ class SocketRealtimeService implements RealtimeService {
     socket.onDisconnect((_) => _setConnection(false));
     socket.onConnectError((data) {
       _setConnection(false);
-      if (_errorCode(data) == 'ACCOUNT_SUSPENDED') _suspendedController.add(null);
+      if (_errorCode(data) == 'ACCOUNT_SUSPENDED')
+        _suspendedController.add(null);
     });
     socket.on('message:new', _onMessageNew);
     socket.on('message:read', _onMessageRead);
@@ -86,12 +88,14 @@ class SocketRealtimeService implements RealtimeService {
 
   void _onMessageNew(dynamic data) {
     if (data is! Map || data['message'] is! Map) return;
-    _messageNewController.add(Message.fromJson(Map<dynamic, dynamic>.from(data['message'] as Map)));
+    _messageNewController.add(
+        Message.fromJson(Map<dynamic, dynamic>.from(data['message'] as Map)));
   }
 
   void _onMessageRead(dynamic data) {
     if (data is! Map) return;
-    _messageReadController.add(ReadEvent.fromJson(Map<dynamic, dynamic>.from(data)));
+    _messageReadController
+        .add(ReadEvent.fromJson(Map<dynamic, dynamic>.from(data)));
   }
 
   void _setConnection(bool connected) {
@@ -99,5 +103,6 @@ class SocketRealtimeService implements RealtimeService {
     _connectionController.add(connected);
   }
 
-  static String? _errorCode(dynamic data) => data is Map ? data['code']?.toString() : null;
+  static String? _errorCode(dynamic data) =>
+      data is Map ? data['code']?.toString() : null;
 }

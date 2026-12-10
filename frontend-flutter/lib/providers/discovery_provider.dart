@@ -55,7 +55,10 @@ class DiscoveryProvider extends ChangeNotifier {
 
   Future<void> loadMore() async {
     final current = pagination;
-    if (loading || loadingMore || current == null || current.page >= current.pages) {
+    if (loading ||
+        loadingMore ||
+        current == null ||
+        current.page >= current.pages) {
       return;
     }
     await _load(page: current.page + 1, append: true);

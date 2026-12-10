@@ -11,6 +11,7 @@ import matchingRoutes from "./routes/matching.routes.js";
 import exchangeRoutes from "./routes/exchange.routes.js";
 import conversationRoutes from "./routes/conversation.routes.js";
 import messageRoutes from "./routes/message.routes.js";
+import reportRoutes from "./routes/report.routes.js";
 import originCheck from "./middleware/origin.middleware.js";
 import errorHandler from "./middleware/error.middleware.js";
 import ApiError from "./utils/ApiError.js";
@@ -51,7 +52,7 @@ app.use(cors({
   },
   credentials: true
 }));
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "2mb" }));
 if (process.env.NODE_ENV !== "test") {
   app.use((req, res, next) => {
     const started = performance.now();
@@ -76,6 +77,7 @@ app.use("/api/matching", matchingRoutes);
 app.use("/api/exchanges", exchangeRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/reports", reportRoutes);
 
 app.use((_req, _res, next) => next(new ApiError(404, "NOT_FOUND", "Route not found")));
 

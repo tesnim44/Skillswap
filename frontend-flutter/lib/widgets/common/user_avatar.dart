@@ -24,7 +24,8 @@ class UserAvatar extends StatelessWidget {
       onForegroundImageError: hasImage ? (_, __) {} : null,
       child: Text(
         initials.isEmpty ? '?' : initials,
-        style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w800),
+        style:
+            const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w800),
       ),
     );
   }

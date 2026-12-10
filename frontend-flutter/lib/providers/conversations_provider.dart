@@ -10,7 +10,8 @@ import 'package:skillswap_mobile/services/conversation_service.dart';
 import 'package:skillswap_mobile/services/realtime_service.dart';
 
 class ConversationsProvider extends ChangeNotifier with WidgetsBindingObserver {
-  ConversationsProvider(this._service, {RealtimeService? realtime, String? currentUserId})
+  ConversationsProvider(this._service,
+      {RealtimeService? realtime, String? currentUserId})
       : _realtime = realtime,
         _currentUserId = currentUserId {
     WidgetsBinding.instance.addObserver(this);
@@ -33,10 +34,12 @@ class ConversationsProvider extends ChangeNotifier with WidgetsBindingObserver {
   StreamSubscription<Message>? _messageSubscription;
   StreamSubscription<bool>? _connectionSubscription;
 
-  int get unreadTotal => conversations.fold(0, (total, conversation) => total + conversation.unreadCount);
+  int get unreadTotal => conversations.fold(
+      0, (total, conversation) => total + conversation.unreadCount);
 
   void updateAuth(AuthProvider auth) {
-    final shouldBeActive = auth.status == AuthStatus.authenticated && !(auth.user?.isAdmin ?? true);
+    final shouldBeActive = auth.status == AuthStatus.authenticated &&
+        !(auth.user?.isAdmin ?? true);
     final nextUserId = shouldBeActive ? auth.user?.id : null;
     if (!shouldBeActive) {
       _clear();
@@ -62,7 +65,9 @@ class ConversationsProvider extends ChangeNotifier with WidgetsBindingObserver {
     try {
       final result = await _service.list(page: 1, limit: 50);
       if (request != _requestCounter || !_active) return;
-      conversations..clear()..addAll(result.$1);
+      conversations
+        ..clear()
+        ..addAll(result.$1);
       pagination = result.$2;
     } on ApiException catch (exception) {
       if (request == _requestCounter && _active) error = _message(exception);
@@ -76,7 +81,8 @@ class ConversationsProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> markRead(String id) async {
     await _service.markRead(id);
-    final index = conversations.indexWhere((conversation) => conversation.id == id);
+    final index =
+        conversations.indexWhere((conversation) => conversation.id == id);
     if (index >= 0) {
       conversations[index] = conversations[index].copyWith(unreadCount: 0);
       notifyListeners();
@@ -91,31 +97,39 @@ class ConversationsProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void applyIncoming(Message message) {
-    final index = conversations.indexWhere((conversation) => conversation.id == message.conversationId);
+    final index = conversations.indexWhere(
+        (conversation) => conversation.id == message.conversationId);
     if (index < 0) {
       unawaited(refresh());
       return;
     }
     final current = conversations.removeAt(index);
     final isMine = message.senderId == _currentUserId;
-    conversations.insert(0, current.copyWith(
-      lastMessage: LastMessage(content: message.content, senderId: message.senderId, createdAt: message.createdAt),
-      updatedAt: message.createdAt,
-      unreadCount: isMine ? current.unreadCount : current.unreadCount + 1,
-    ));
+    conversations.insert(
+        0,
+        current.copyWith(
+          lastMessage: LastMessage(
+              content: message.content,
+              senderId: message.senderId,
+              createdAt: message.createdAt),
+          updatedAt: message.createdAt,
+          unreadCount: isMine ? current.unreadCount : current.unreadCount + 1,
+        ));
     notifyListeners();
   }
 
   void _upsert(Conversation conversation) {
     conversations.removeWhere((item) => item.id == conversation.id);
     conversations.add(conversation);
-    conversations.sort((first, second) => second.updatedAt.compareTo(first.updatedAt));
+    conversations
+        .sort((first, second) => second.updatedAt.compareTo(first.updatedAt));
   }
 
   void _startPolling() {
     _timer?.cancel();
     if (!_active || !_resumed) return;
-    _timer = Timer.periodic(Duration(seconds: _connected ? 120 : 30), (_) => unawaited(refresh()));
+    _timer = Timer.periodic(
+        Duration(seconds: _connected ? 120 : 30), (_) => unawaited(refresh()));
   }
 
   void _handleConnection(bool connected) {

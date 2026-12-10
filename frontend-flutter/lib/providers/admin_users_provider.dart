@@ -15,7 +15,8 @@ class AdminUsersProvider extends ChangeNotifier {
   int _requestCounter = 0;
 
   List<User> users = const [];
-  Pagination pagination = const Pagination(page: 1, limit: 20, total: 0, pages: 1);
+  Pagination pagination =
+      const Pagination(page: 1, limit: 20, total: 0, pages: 1);
   String query = '';
   String statusFilter = 'all';
   bool loading = false;
@@ -107,7 +108,8 @@ class AdminUsersProvider extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      final updated = await _service.setUserStatus(user.id, status, reason: reason);
+      final updated =
+          await _service.setUserStatus(user.id, status, reason: reason);
       users = [
         for (final listedUser in users)
           if (listedUser.id == updated.id) updated else listedUser,

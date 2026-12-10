@@ -15,8 +15,16 @@ void main() {
         'type': 'offered',
         'level': 'intermediate',
         'exchangeInReturn': 'Conversation en anglais',
-        'availability': {'days': ['monday', 'friday'], 'timeSlot': 'evening'},
-        'owner': {'id': 'user-1', 'firstName': 'Ada', 'lastName': 'Lovelace', 'city': 'Tunis'},
+        'availability': {
+          'days': ['monday', 'friday'],
+          'timeSlot': 'evening'
+        },
+        'owner': {
+          'id': 'user-1',
+          'firstName': 'Ada',
+          'lastName': 'Lovelace',
+          'city': 'Tunis'
+        },
       });
 
       expect(skill.owner?.fullName, 'Ada Lovelace');
@@ -54,7 +62,10 @@ void main() {
       final payload = skill.toPayload();
       expect(payload['name'], 'Flutter');
       expect(payload['type'], 'offered');
-      expect(payload['availability'], {'days': ['monday'], 'timeSlot': 'morning'});
+      expect(payload['availability'], {
+        'days': ['monday'],
+        'timeSlot': 'morning'
+      });
       expect(skill.toPayload(includeType: false).containsKey('type'), isFalse);
     });
   });
@@ -67,7 +78,8 @@ void main() {
       expect(validateSkillName('Python'), isNull);
       expect(validateSkillName(''), isNotNull);
       expect(validateSkillDescription(List.filled(1000, 'a').join()), isNull);
-      expect(validateSkillDescription(List.filled(1001, 'a').join()), isNotNull);
+      expect(
+          validateSkillDescription(List.filled(1001, 'a').join()), isNotNull);
       expect(validateSkillCategory('technology'), isNull);
       expect(validateSkillCategory(null), isNotNull);
     });

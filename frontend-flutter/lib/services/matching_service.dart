@@ -30,7 +30,10 @@ class MatchingService implements MatchingRepository {
     final pagination = response?['pagination'];
     if (matches is List && pagination is Map) {
       return (
-        matches.whereType<Map>().map(MatchResult.fromJson).toList(growable: false),
+        matches
+            .whereType<Map>()
+            .map(MatchResult.fromJson)
+            .toList(growable: false),
         Pagination.fromJson(pagination),
       );
     }

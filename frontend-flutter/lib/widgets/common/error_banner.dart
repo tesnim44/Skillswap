@@ -25,15 +25,19 @@ class ErrorBanner extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.error_outline_rounded, color: AppColors.danger),
+                const Icon(Icons.error_outline_rounded,
+                    color: AppColors.danger),
                 const SizedBox(width: 8),
-                Expanded(child: Text(message, style: const TextStyle(color: AppColors.inkSoft))),
+                Expanded(
+                    child: Text(message,
+                        style: const TextStyle(color: AppColors.inkSoft))),
               ],
             ),
             if (onRetry != null)
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton(onPressed: onRetry, child: const Text('Réessayer')),
+                child: TextButton(
+                    onPressed: onRetry, child: const Text('Réessayer')),
               ),
           ],
         ),

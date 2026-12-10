@@ -24,7 +24,10 @@ void main() {
     apiClient: apiClient,
   );
   unawaited(authProvider.init());
-  runApp(SkillSwapApp(authProvider: authProvider, apiClient: apiClient, realtimeService: realtimeService));
+  runApp(SkillSwapApp(
+      authProvider: authProvider,
+      apiClient: apiClient,
+      realtimeService: realtimeService));
 }
 
 class SkillSwapApp extends StatelessWidget {
@@ -33,8 +36,7 @@ class SkillSwapApp extends StatelessWidget {
     required AuthProvider authProvider,
     required ApiClient apiClient,
     required RealtimeService realtimeService,
-  })
-      : _authProvider = authProvider,
+  })  : _authProvider = authProvider,
         _apiClient = apiClient,
         _realtimeService = realtimeService,
         _router = AppRouter(authProvider, apiClient, realtimeService).router;
@@ -51,7 +53,8 @@ class SkillSwapApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: _authProvider),
         Provider<RealtimeService>.value(value: _realtimeService),
         ChangeNotifierProxyProvider<AuthProvider, ConversationsProvider>(
-          create: (_) => ConversationsProvider(ConversationService(_apiClient), realtime: _realtimeService),
+          create: (_) => ConversationsProvider(ConversationService(_apiClient),
+              realtime: _realtimeService),
           update: (_, auth, provider) {
             provider!.updateAuth(auth);
             return provider;
@@ -61,7 +64,7 @@ class SkillSwapApp extends StatelessWidget {
       child: _RealtimeBinder(
         realtimeService: _realtimeService,
         child: MaterialApp.router(
-          title: 'SkillSwap',
+          title: 'LinkUp',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           routerConfig: _router,
@@ -81,7 +84,8 @@ class _RealtimeBinder extends StatefulWidget {
   State<_RealtimeBinder> createState() => _RealtimeBinderState();
 }
 
-class _RealtimeBinderState extends State<_RealtimeBinder> with WidgetsBindingObserver {
+class _RealtimeBinderState extends State<_RealtimeBinder>
+    with WidgetsBindingObserver {
   AuthProvider? _authProvider;
   StreamSubscription<void>? _suspendedSubscription;
   String? _userId;
@@ -108,7 +112,8 @@ class _RealtimeBinderState extends State<_RealtimeBinder> with WidgetsBindingObs
 
   void _sync() {
     final auth = _authProvider;
-    final isStudent = auth?.status == AuthStatus.authenticated && !(auth?.user?.isAdmin ?? true);
+    final isStudent = auth?.status == AuthStatus.authenticated &&
+        !(auth?.user?.isAdmin ?? true);
     final nextUserId = isStudent ? auth?.user?.id : null;
     if (!_resumed || !isStudent) {
       widget.realtimeService.disconnect();

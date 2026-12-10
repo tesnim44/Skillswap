@@ -46,7 +46,9 @@ class MatchResult {
   factory MatchResult.fromJson(Map<dynamic, dynamic> json) {
     final rawUser = json['user'];
     return MatchResult(
-      user: rawUser is Map ? UserSummary.fromJson(rawUser) : UserSummary.fromJson(const {}),
+      user: rawUser is Map
+          ? UserSummary.fromJson(rawUser)
+          : UserSummary.fromJson(const {}),
       matchType: json['matchType']?.toString() ?? 'one_way',
       score: json['score'] is num
           ? (json['score'] as num).toInt()
@@ -57,6 +59,9 @@ class MatchResult {
   }
 
   static List<SkillSummary> _skills(dynamic value) => value is List
-      ? value.whereType<Map>().map(SkillSummary.fromJson).toList(growable: false)
+      ? value
+          .whereType<Map>()
+          .map(SkillSummary.fromJson)
+          .toList(growable: false)
       : const [];
 }

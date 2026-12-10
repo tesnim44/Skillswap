@@ -88,7 +88,8 @@ class _LoginFormState extends State<LoginForm> {
                       : 'Masquer le mot de passe',
                   onPressed: widget.submitting
                       ? null
-                      : () => setState(() => _obscurePassword = !_obscurePassword),
+                      : () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                   icon: Icon(
                     _obscurePassword
                         ? Icons.visibility_outlined

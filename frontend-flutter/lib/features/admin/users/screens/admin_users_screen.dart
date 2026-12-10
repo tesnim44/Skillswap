@@ -35,7 +35,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   void _showSuccessMessage() {
     final message = _provider.consumeMessage();
     if (message != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -126,14 +127,16 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 provider.error == null)
                               const Padding(
                                 padding: EdgeInsets.only(top: 48),
-                                child: Center(child: Text('Aucun utilisateur trouvé')),
+                                child: Center(
+                                    child: Text('Aucun utilisateur trouvé')),
                               ),
                             for (var index = 0;
                                 index < provider.users.length;
                                 index++)
                               UserCard(
                                 user: provider.users[index],
-                                isCurrentUser: provider.users[index].id == currentUserId,
+                                isCurrentUser:
+                                    provider.users[index].id == currentUserId,
                                 updating: provider.updatingUserIds
                                     .contains(provider.users[index].id),
                                 onSuspend: () =>

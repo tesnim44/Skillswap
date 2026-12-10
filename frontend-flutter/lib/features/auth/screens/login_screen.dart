@@ -25,7 +25,9 @@ class _LoginScreenState extends State<LoginScreen> {
       _fieldErrors = const {};
     });
     try {
-      await context.read<AuthProvider>().login(email: email, password: password);
+      await context
+          .read<AuthProvider>()
+          .login(email: email, password: password);
     } on ApiException catch (error) {
       if (mounted) {
         _showApiError(error);
@@ -96,8 +98,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     fieldErrors: _fieldErrors,
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text('Pas encore de compte ?'),
                       TextButton(

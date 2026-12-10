@@ -40,7 +40,9 @@ class PublicUser {
       bio: _text(json['bio']),
       university: _text(json['university']),
       city: _text(json['city']),
-      createdAt: json['createdAt'] is String ? DateTime.tryParse(json['createdAt'] as String) : null,
+      createdAt: json['createdAt'] is String
+          ? DateTime.tryParse(json['createdAt'] as String)
+          : null,
       ratingAverage: rating is Map ? _double(rating['average']) : 0,
       ratingCount: rating is Map ? _int(rating['count']) : 0,
     );
@@ -51,6 +53,8 @@ class PublicUser {
     return text == null || text.isEmpty ? null : text;
   }
 
-  static double _double(dynamic value) => value is num ? value.toDouble() : double.tryParse('$value') ?? 0;
-  static int _int(dynamic value) => value is num ? value.toInt() : int.tryParse('$value') ?? 0;
+  static double _double(dynamic value) =>
+      value is num ? value.toDouble() : double.tryParse('$value') ?? 0;
+  static int _int(dynamic value) =>
+      value is num ? value.toInt() : int.tryParse('$value') ?? 0;
 }

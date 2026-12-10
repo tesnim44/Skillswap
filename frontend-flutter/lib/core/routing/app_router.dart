@@ -96,36 +96,48 @@ class AppRouter {
             Provider.value(value: _apiClient),
             Provider(create: (_) => ReviewService(_apiClient)),
             Provider(create: (_) => ReportService(_apiClient)),
-            ChangeNotifierProvider(create: (_) => StudentDashboardProvider(DashboardService(_apiClient))..load()),
+            ChangeNotifierProvider(
+                create: (_) =>
+                    StudentDashboardProvider(DashboardService(_apiClient))
+                      ..load()),
           ],
           child: StudentShell(navigationShell: navigationShell),
         ),
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/app', builder: (context, state) => const StudentHomeScreen()),
+              GoRoute(
+                  path: '/app',
+                  builder: (context, state) => const StudentHomeScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/app/discover', builder: (context, state) => const DiscoveryScreen()),
+              GoRoute(
+                  path: '/app/discover',
+                  builder: (context, state) => const DiscoveryScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/app/matching', builder: (context, state) => const MatchingScreen()),
+              GoRoute(
+                  path: '/app/matching',
+                  builder: (context, state) => const MatchingScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/app/skills', builder: (context, state) => const MySkillsScreen()),
+              GoRoute(
+                  path: '/app/skills',
+                  builder: (context, state) => const MySkillsScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: '/app/profile',
-                builder: (context, state) => ProfileScreen(userService: _userService),
+                builder: (context, state) =>
+                    ProfileScreen(userService: _userService),
               ),
             ],
           ),
@@ -136,7 +148,8 @@ class AppRouter {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => MultiProvider(
           providers: [
-            ChangeNotifierProvider(create: (_) => ExchangesProvider(ExchangeService(_apiClient))),
+            ChangeNotifierProvider(
+                create: (_) => ExchangesProvider(ExchangeService(_apiClient))),
             Provider.value(value: _userService),
             Provider.value(value: _apiClient),
             Provider(create: (_) => ReviewService(_apiClient)),
@@ -196,10 +209,25 @@ class AppRouter {
       ),
       GoRoute(
         path: '/admin',
-        builder: (context, state) => ChangeNotifierProvider(create: (_) => AdminDashboardProvider(AdminService(_apiClient))..load(), child: const AdminHomeScreen()),
+        builder: (context, state) => ChangeNotifierProvider(
+            create: (_) =>
+                AdminDashboardProvider(AdminService(_apiClient))..load(),
+            child: const AdminHomeScreen()),
       ),
-      GoRoute(path: '/admin/reports', builder: (context, state) => MultiProvider(providers:[Provider(create:(_)=>AdminService(_apiClient)),ChangeNotifierProvider(create: (_) => AdminReportsProvider(AdminService(_apiClient))..load())], child: const AdminReportsScreen())),
-      GoRoute(path: '/admin/exchanges', builder: (context, state) => ChangeNotifierProvider(create: (_) => AdminExchangesProvider(AdminService(_apiClient))..load(), child: const AdminExchangesScreen())),
+      GoRoute(
+          path: '/admin/reports',
+          builder: (context, state) => MultiProvider(providers: [
+                Provider(create: (_) => AdminService(_apiClient)),
+                ChangeNotifierProvider(
+                    create: (_) =>
+                        AdminReportsProvider(AdminService(_apiClient))..load())
+              ], child: const AdminReportsScreen())),
+      GoRoute(
+          path: '/admin/exchanges',
+          builder: (context, state) => ChangeNotifierProvider(
+              create: (_) =>
+                  AdminExchangesProvider(AdminService(_apiClient))..load(),
+              child: const AdminExchangesScreen())),
       GoRoute(
         path: '/admin/users',
         builder: (context, state) => ChangeNotifierProvider(

@@ -95,7 +95,8 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
     if (_step == 1) {
       final categoryError = validateSkillCategory(_category);
       setState(() => _categoryError = categoryError);
-      return categoryError == null && (_detailsFormKey.currentState?.validate() ?? false);
+      return categoryError == null &&
+          (_detailsFormKey.currentState?.validate() ?? false);
     }
     return _contentFormKey.currentState?.validate() ?? false;
   }
@@ -136,7 +137,8 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
     );
     try {
       if (_isEditing) {
-        await widget.service.update(skill.id, skill.toPayload(includeType: false));
+        await widget.service
+            .update(skill.id, skill.toPayload(includeType: false));
       } else {
         await widget.service.create(skill.toPayload());
       }
@@ -230,7 +232,8 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Quel type d’annonce souhaitez-vous publier ?', style: Theme.of(context).textTheme.titleLarge),
+        Text('Quel type d’annonce souhaitez-vous publier ?',
+            style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 16),
         for (final option in SkillOptions.types.entries) ...[
           Semantics(
@@ -250,12 +253,16 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
                   padding: const EdgeInsets.all(20),
                   child: Row(
                     children: [
-                      Icon(option.key == 'offered' ? Icons.volunteer_activism_rounded : Icons.search_rounded),
+                      Icon(option.key == 'offered'
+                          ? Icons.volunteer_activism_rounded
+                          : Icons.search_rounded),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(option.value, style: Theme.of(context).textTheme.titleMedium),
+                        child: Text(option.value,
+                            style: Theme.of(context).textTheme.titleMedium),
                       ),
-                      if (_type == option.key) const Icon(Icons.check_circle_rounded),
+                      if (_type == option.key)
+                        const Icon(Icons.check_circle_rounded),
                     ],
                   ),
                 ),
@@ -272,7 +279,8 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
         if (_typeError != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(_typeError!, style: const TextStyle(color: AppColors.danger)),
+            child: Text(_typeError!,
+                style: const TextStyle(color: AppColors.danger)),
           ),
       ],
     );
@@ -284,7 +292,8 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Précisez votre compétence', style: Theme.of(context).textTheme.titleLarge),
+          Text('Précisez votre compétence',
+              style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
@@ -305,21 +314,25 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
           if (_categoryError != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(_categoryError!, style: const TextStyle(color: AppColors.danger)),
+              child: Text(_categoryError!,
+                  style: const TextStyle(color: AppColors.danger)),
             ),
           const SizedBox(height: 20),
           TextFormField(
             controller: _nameController,
             maxLength: 100,
-            validator: (value) => _fieldErrors['name'] ?? validateSkillName(value),
-            decoration: const InputDecoration(labelText: 'Compétence spécifique'),
+            validator: (value) =>
+                _fieldErrors['name'] ?? validateSkillName(value),
+            decoration:
+                const InputDecoration(labelText: 'Compétence spécifique'),
           ),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
             initialValue: _level,
             decoration: const InputDecoration(labelText: 'Niveau'),
             items: SkillOptions.levels.entries
-                .map((entry) => DropdownMenuItem(value: entry.key, child: Text(entry.value)))
+                .map((entry) => DropdownMenuItem(
+                    value: entry.key, child: Text(entry.value)))
                 .toList(),
             onChanged: (value) => setState(() => _level = value ?? _level),
           ),
@@ -334,12 +347,14 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Décrivez votre annonce', style: Theme.of(context).textTheme.titleLarge),
+          Text('Décrivez votre annonce',
+              style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           TextFormField(
             controller: _titleController,
             maxLength: 120,
-            validator: (value) => _fieldErrors['title'] ?? validateSkillTitle(value),
+            validator: (value) =>
+                _fieldErrors['title'] ?? validateSkillTitle(value),
             decoration: const InputDecoration(labelText: 'Titre'),
           ),
           const SizedBox(height: 8),
@@ -348,18 +363,22 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
             minLines: 3,
             maxLines: 5,
             maxLength: 1000,
-            validator: (value) => _fieldErrors['description'] ?? validateSkillDescription(value),
+            validator: (value) =>
+                _fieldErrors['description'] ?? validateSkillDescription(value),
             decoration: const InputDecoration(labelText: 'Description'),
           ),
           const SizedBox(height: 8),
           TextFormField(
             controller: _exchangeController,
             maxLength: 300,
-            validator: (value) => _fieldErrors['exchangeInReturn'] ?? validateExchangeInReturn(value),
+            validator: (value) =>
+                _fieldErrors['exchangeInReturn'] ??
+                validateExchangeInReturn(value),
             decoration: const InputDecoration(labelText: 'En échange de'),
           ),
           const SizedBox(height: 12),
-          Text('Disponibilités', style: Theme.of(context).textTheme.titleMedium),
+          Text('Disponibilités',
+              style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -419,7 +438,10 @@ class _SkillFormScreenState extends State<SkillFormScreen> {
             child: FilledButton(
               onPressed: _saving ? null : _next,
               child: _saving
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2))
                   : Text(_step == 2 ? 'Publier' : 'Suivant'),
             ),
           ),
@@ -446,7 +468,8 @@ class _StepIndicator extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 14,
-                    backgroundColor: index <= currentStep ? AppColors.brand : AppColors.line,
+                    backgroundColor:
+                        index <= currentStep ? AppColors.brand : AppColors.line,
                     foregroundColor: AppColors.ink,
                     child: Text('${index + 1}'),
                   ),

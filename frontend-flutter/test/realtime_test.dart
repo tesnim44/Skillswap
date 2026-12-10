@@ -19,9 +19,11 @@ import 'package:skillswap_mobile/services/realtime_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('ChatProvider handles realtime messages, read receipts, and reconnects', () async {
+  test('ChatProvider handles realtime messages, read receipts, and reconnects',
+      () async {
     final realtime = FakeRealtimeService();
-    final conversations = ConversationsProvider(FakeConversationRepository(), realtime: realtime);
+    final conversations =
+        ConversationsProvider(FakeConversationRepository(), realtime: realtime);
     final messages = FakeMessageRepository();
     final provider = ChatProvider(
       conversationId: 'conversation-1',
@@ -30,20 +32,30 @@ void main() {
       conversationsProvider: conversations,
       realtime: realtime,
     );
-    final incoming = _message(id: 'message-1', conversationId: 'conversation-1', senderId: 'other');
+    final incoming = _message(
+        id: 'message-1', conversationId: 'conversation-1', senderId: 'other');
 
     realtime.emitMessage(incoming);
     await _flush();
     expect(provider.messages, hasLength(1));
     realtime.emitMessage(incoming);
-    realtime.emitMessage(_message(id: 'other-conversation', conversationId: 'conversation-2', senderId: 'other'));
+    realtime.emitMessage(_message(
+        id: 'other-conversation',
+        conversationId: 'conversation-2',
+        senderId: 'other'));
     await _flush();
     expect(provider.messages, hasLength(1));
 
-    provider.addIncoming(_message(id: 'mine', conversationId: 'conversation-1', senderId: 'me'));
-    realtime.emitRead(ReadEvent(conversationId: 'conversation-1', readerId: 'other', readAt: DateTime(2026, 1, 2)));
+    provider.addIncoming(
+        _message(id: 'mine', conversationId: 'conversation-1', senderId: 'me'));
+    realtime.emitRead(ReadEvent(
+        conversationId: 'conversation-1',
+        readerId: 'other',
+        readAt: DateTime(2026, 1, 2)));
     await _flush();
-    expect(provider.messages.singleWhere((message) => message.id == 'mine').readAt, DateTime(2026, 1, 2));
+    expect(
+        provider.messages.singleWhere((message) => message.id == 'mine').readAt,
+        DateTime(2026, 1, 2));
 
     final callsBeforeReconnect = messages.listCalls;
     realtime.emitConnection(true);
@@ -55,19 +67,24 @@ void main() {
     await realtime.close();
   });
 
-  test('ConversationsProvider updates unread messages and ordering from realtime', () async {
+  test(
+      'ConversationsProvider updates unread messages and ordering from realtime',
+      () async {
     final realtime = FakeRealtimeService();
-    final provider = ConversationsProvider(FakeConversationRepository(), realtime: realtime, currentUserId: 'me');
+    final provider = ConversationsProvider(FakeConversationRepository(),
+        realtime: realtime, currentUserId: 'me');
     final target = _conversation('conversation-1');
     final other = _conversation('conversation-2');
     provider.conversations.addAll([other, target]);
 
-    realtime.emitMessage(_message(id: 'incoming', conversationId: target.id, senderId: 'other'));
+    realtime.emitMessage(
+        _message(id: 'incoming', conversationId: target.id, senderId: 'other'));
     await _flush();
     expect(provider.conversations.first.id, target.id);
     expect(provider.conversations.first.unreadCount, 1);
 
-    realtime.emitMessage(_message(id: 'mine', conversationId: target.id, senderId: 'me'));
+    realtime.emitMessage(
+        _message(id: 'mine', conversationId: target.id, senderId: 'me'));
     await _flush();
     expect(provider.conversations.first.unreadCount, 1);
 
@@ -79,9 +96,18 @@ void main() {
     final realtime = FakeRealtimeService();
     final storage = FakeTokenStorage();
     final apiClient = ApiClient(storage);
-    final auth = AuthProvider(authService: AuthService(apiClient), tokenStorage: storage, apiClient: apiClient)
+    final auth = AuthProvider(
+        authService: AuthService(apiClient),
+        tokenStorage: storage,
+        apiClient: apiClient)
       ..status = AuthStatus.authenticated
-      ..user = const User(id: 'me', firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com', role: 'student', status: 'active');
+      ..user = const User(
+          id: 'me',
+          firstName: 'Ada',
+          lastName: 'Lovelace',
+          email: 'ada@example.com',
+          role: 'student',
+          status: 'active');
     final completed = Completer<void>();
     final subscription = realtime.suspended.listen((_) async {
       await auth.markSuspended();
@@ -101,7 +127,11 @@ void main() {
 
 Future<void> _flush() => Future<void>.delayed(Duration.zero);
 
-Message _message({required String id, required String conversationId, required String senderId}) => Message(
+Message _message(
+        {required String id,
+        required String conversationId,
+        required String senderId}) =>
+    Message(
       id: id,
       conversationId: conversationId,
       senderId: senderId,
@@ -145,6 +175,7 @@ class FakeRealtimeService implements RealtimeService {
     _connected = connected;
     _connections.add(connected);
   }
+
   void emitSuspended() => _suspended.add(null);
   Future<void> close() async {
     await _messages.close();
@@ -156,9 +187,15 @@ class FakeRealtimeService implements RealtimeService {
 
 class FakeConversationRepository implements ConversationRepository {
   @override
-  Future<Conversation> create(String participantId) async => _conversation('new-conversation');
+  Future<Conversation> create(String participantId) async =>
+      _conversation('new-conversation');
   @override
-  Future<(List<Conversation>, Pagination)> list({int page = 1, int limit = 20}) async => (const <Conversation>[], const Pagination(page: 1, limit: 20, total: 0, pages: 1));
+  Future<(List<Conversation>, Pagination)> list(
+          {int page = 1, int limit = 20}) async =>
+      (
+        const <Conversation>[],
+        const Pagination(page: 1, limit: 20, total: 0, pages: 1)
+      );
   @override
   Future<void> markRead(String id) async {}
 }
@@ -166,12 +203,15 @@ class FakeConversationRepository implements ConversationRepository {
 class FakeMessageRepository implements MessageRepository {
   int listCalls = 0;
   @override
-  Future<(List<Message>, bool)> list(String conversationId, {String? before, int limit = 30}) async {
+  Future<(List<Message>, bool)> list(String conversationId,
+      {String? before, int limit = 30}) async {
     listCalls++;
     return (const <Message>[], false);
   }
+
   @override
-  Future<Message> send(String conversationId, String content) async => _message(id: 'sent', conversationId: conversationId, senderId: 'me');
+  Future<Message> send(String conversationId, String content) async =>
+      _message(id: 'sent', conversationId: conversationId, senderId: 'me');
 }
 
 class FakeTokenStorage extends TokenStorage {
